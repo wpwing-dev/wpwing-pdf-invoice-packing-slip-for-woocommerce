@@ -6,7 +6,7 @@ Tags:               pdf invoice, packing slip, e-invoicing, ubl, woocommerce
 Requires at least:  4.8
 Tested up to:       7.1
 Requires PHP:       7.4
-Stable tag:         1.20.0
+Stable tag:         1.21.0
 License:            GPL-3.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -135,6 +135,15 @@ Yes! This plugin is actively maintained on [GitHub](https://github.com/wpwing-de
 8. WooCommerce orders list with bulk PDF actions dropdown
 
 == Changelog ==
+
+= 1.21.0 - 2026-12-07 =
+
+* New: Support `{order_number}` token in the Invoice Number Format setting so WooCommerce order numbers can be used directly in invoice numbering.
+* New: Header logo alignment setting (Left or Right) in Template Settings across all document types and themes.
+* New: Dedicated "Preview Packing Slip" button in Template Settings alongside "Preview Invoice" for live interactive previews.
+* New: WordPress.org Live Preview blueprint (`assets/blueprints/blueprint.json`) pre-configured with WooCommerce, demo store settings, and a sample order.
+* Fix: Packing slips now render the order's Shipping Address under a "Ship To" heading (with automatic fallback to Billing Address when shipping is empty) instead of always printing the billing address.
+* Improvement: Updated Plugins page row links and Setup Wizard to link directly to the online User Manual and Developer Documentation at wpwing.com, and removed legacy bundled HTML docs to keep the plugin package lean.
 
 = 1.20.0 - 2026-11-23 =
 

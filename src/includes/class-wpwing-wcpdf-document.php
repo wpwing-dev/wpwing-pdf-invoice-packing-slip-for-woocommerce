@@ -434,6 +434,13 @@ if ( ! class_exists( 'WPWing_WcPdf_Document' ) ) {
 				}
 			}
 
+			if ( 'left' === $this->get_company_logo_alignment() ) {
+				echo '<style type="text/css">';
+				echo '.company-header.logo-align-left td.invoice-logo { text-align: left; }';
+				echo '.company-header.logo-align-left td.invoice-from-section { text-align: right; }';
+				echo '</style>';
+			}
+
 			$custom_css = $this->settings->get_option( 'template_custom_css' );
 			if ( $custom_css ) {
 				echo '<style type="text/css">';
@@ -541,6 +548,17 @@ if ( ! class_exists( 'WPWing_WcPdf_Document' ) ) {
 					echo '<div>' . esc_html__( 'VAT:', 'wpwing-wcpdf' ) . ' ' . esc_html( $vat ) . '</div>'; }
 				echo '</div>';
 			}
+		}
+
+		/**
+		 * Return the configured header logo alignment ('left' or 'right').
+		 *
+		 * @since 1.21.0
+		 * @return string
+		 */
+		public function get_company_logo_alignment() {
+			$alignment = $this->settings->get_option( 'company_logo_alignment' );
+			return 'left' === $alignment ? 'left' : 'right';
 		}
 
 		/**

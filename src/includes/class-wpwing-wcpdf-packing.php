@@ -144,17 +144,23 @@ if ( ! class_exists( 'WPWing_WcPdf_Packing' ) ) {
 		}
 
 		/**
-		 * Render the billing address block in the packing slip template.
+		 * Render the recipient address block in the packing slip template.
+		 * Prefers the shipping address; falls back to billing.
 		 */
 		public function render_template_customer_data() {
 
 			global $wpwing_wcpdf_document;
 
+			$address = $wpwing_wcpdf_document->order->get_formatted_shipping_address();
+			if ( ! $address ) {
+				$address = $wpwing_wcpdf_document->order->get_formatted_billing_address();
+			}
+
 			echo '<div class="invoice-to-section">';
 
-			if ( $wpwing_wcpdf_document->order->get_formatted_billing_address() ) {
-				echo '<span class="invoice-from-to">' . esc_html__( 'Customer', 'wpwing-wcpdf' ) . '</span>';
-				echo '<div class="customer-details">' . wp_kses( $wpwing_wcpdf_document->order->get_formatted_billing_address(), array( 'br' => array() ) ) . '</div>';
+			if ( $address ) {
+				echo '<span class="invoice-from-to">' . esc_html__( 'Ship To', 'wpwing-wcpdf' ) . '</span>';
+				echo '<div class="customer-details">' . wp_kses( $address, array( 'br' => array() ) ) . '</div>';
 			}
 
 			echo '</div>';

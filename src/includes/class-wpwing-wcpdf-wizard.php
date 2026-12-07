@@ -592,15 +592,15 @@ if ( ! class_exists( 'WPWing_WcPdf_Wizard' ) ) {
 
 			$this->mark_completed();
 
-			$docs_url     = plugins_url( 'docs/', WPWING_WCPDF_FILE );
+			$docs_url     = 'https://wpwing.com/docs/pdf-invoice-packing-slip/';
 			$review_url   = 'https://wordpress.org/support/plugin/' . sanitize_key( WPWING_WCPDF_DIR_NAME ) . '/reviews/#new-post';
 			$settings_url = admin_url( 'admin.php?page=' . sprintf( '%s-settings', sanitize_key( WPWING_WCPDF_DIR_NAME ) ) );
 			?>
 			<p><?php esc_html_e( "You're all set! PDF Invoice and Packing Slip for WooCommerce is ready to go.", 'wpwing-wcpdf' ); ?></p>
 			<p class="wpwing-wizard-actions">
 				<a class="button button-primary" href="<?php echo esc_url( $settings_url ); ?>"><?php esc_html_e( 'Go to Settings', 'wpwing-wcpdf' ); ?></a>
-				<a class="button" href="<?php echo esc_url( $docs_url ); ?>" target="_blank"><?php esc_html_e( 'Documentation', 'wpwing-wcpdf' ); ?></a>
-				<a class="button" href="<?php echo esc_url( $review_url ); ?>" target="_blank"><?php esc_html_e( 'Leave a Review', 'wpwing-wcpdf' ); ?></a>
+				<a class="button" href="<?php echo esc_url( $docs_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'User Manual', 'wpwing-wcpdf' ); ?></a>
+				<a class="button" href="<?php echo esc_url( $review_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Leave a Review', 'wpwing-wcpdf' ); ?></a>
 			</p>
 			<?php
 		}

@@ -29,16 +29,18 @@
 | R4 | 26-10-2026 | v1.18.0 | **Shipped.** Free Proforma Invoice + free/Pro proforma architecture split |
 | R5 | 09-11-2026 | v1.19.0 | **Shipped.** Free UBL 2.1 XML export + Factur-X feasibility spike completed |
 | R6 | 23-11-2026 | v1.20.0 | **Shipped.** BFCM throughput & merge memory bounds + PDF storage retention & hygiene |
-| R7 | 07-12-2026 | v1.20.1 | **Patch window** - BFCM support cover + WordPress Playground 1-click test blueprint |
-| R8 | 21-12-2026 | v1.21.0 | "Pay Now" direct payment link + static file attachment (1) |
-| R9 | 11-01-2027 | v1.22.0 | **E-invoicing phase 2:** Compliance-grade UBL / German XRechnung profile |
-| R10 | 08-02-2027 | v1.23.0 | PHP 8.1+ floor bump + Dompdf 3.x upgrade + PHP 8.4 / WC 11.4 readiness |
-| R11 | 08-03-2027 | v1.24.0 | Custom checkout fields display + Invoice Summary CSV export |
-| R12 | 29-03-2027 | v1.25.0 | Year-in-review polish + Pro launch gate (conditioned on active installs >= 300-500) |
+| R7 | 07-12-2026 | v1.21.0 | **Shipped.** Community customization quick-wins (packing slip shipping address fix, logo alignment, `{order_number}` token, packing slip preview), online doc links & WordPress.org Live Preview blueprint |
+| R8 | 21-12-2026 | v1.22.0 | "Pay Now" link + static attachment (1) + address display mode & brand color customizer |
+| R9 | 11-01-2027 | v1.23.0 | **E-invoicing phase 2:** Compliance-grade UBL / German XRechnung profile |
+| R10 | 08-02-2027 | v1.24.0 | PHP 8.1+ floor bump + Dompdf 3.x upgrade + PHP 8.4 / WC 11.4 readiness |
+| R11 | 08-03-2027 | v1.25.0 | Custom checkout fields display + Document label customizer + Invoice Summary CSV export |
+| R12 | 29-03-2027 | v1.26.0 | Year-in-review polish + Pro launch gate (conditioned on active installs >= 300-500) |
 
 No release is scheduled for 28-12-2026 - holiday freeze week.
 
 **Revision 4 (12-10-2026):** R3 slipped one week from 05-10-2026 and ships today. R4-R8 move back one week each to keep the biweekly gap. The holiday freeze absorbs the slip, so R9-R12 dates are unchanged.
+
+**Revision 5 (28-11-2026):** Incorporate community review & support feedback (Volker Forster & Mohsin Alam tickets). Absorbs customization quick-wins into R7 (packing slip address fix, logo alignment, `{order_number}` format token, packing slip preview), schedules document layout & brand color controls in R8, and expands R11 tax overrides into a comprehensive document label customizer. No release dates shifted.
 
 **Slack warning:** R7 is the only pure buffer slot left in the cycle. E-invoicing consumed the Jan-Feb buffer sprints the previous revision protected. If two features slip, the Jan-Mar dates move; do not absorb slippage by cutting the `verify` pass.
 
@@ -113,15 +115,25 @@ No release is scheduled for 28-12-2026 - holiday freeze week.
 - Updated compatibility declarations for WooCommerce 11.3.1.
 - Unit test suite expanded with `tests/Unit/StorageAndBulkHardeningTest.php` (8 tests, 27 assertions).
 
-#### R7 - 07-12-2026 - v1.20.1: BFCM Patch Window + Playground Blueprint
-- BFCM support monitoring and patch window for any high-volume edge cases.
-- WordPress Playground 1-click test blueprint (`blueprint.json`) in repository to provide frictionless zero-install live demos for prospective store owners.
+#### R7 - 07-12-2026 - v1.21.0: Usability Quick-Wins, Online Docs & Playground Blueprint - SHIPPED
+- **Community feedback quick-wins (support tickets / reviews):**
+  - **Packing Slip Shipping Address Fix:** Updated `WPWing_WcPdf_Packing::render_template_customer_data()` to render Shipping Address under "Ship To" with fallback to Billing Address when shipping is empty.
+  - **`{order_number}` Token in `invoice_number_format`:** Added `{order_number}` placeholder in `WPWing_WcPdf_Invoice::get_formatted_invoice_number()`.
+  - **Header Logo Alignment:** Added `company_logo_alignment` (`right` / `left`) setting in Template Settings and updated all 10 template `index.php` partials plus dynamic CSS in `WPWing_WcPdf_Document::add_template_head()`.
+  - **Dedicated Packing Slip Preview Button:** Added `packing_preview_btn` in Template Settings and unified live preview AJAX handler in `admin.js`.
+- **Online Documentation Links:** Updated Plugins page row meta with two links (**User Manual** and **Developer Docs**) pointing to `https://wpwing.com/docs/pdf-invoice-packing-slip/` and `.../developer/`, updated Setup Wizard finish screen, and removed legacy bundled `src/docs/`.
+- **WordPress.org Live Preview Blueprint:** Added `wporg-assets/blueprints/blueprint.json` (and root `blueprint.json`) pre-configured with WooCommerce, demo store settings, and a sample order landing directly on Template Settings.
+- Unit test suite expanded with `tests/Unit/TemplateCustomizationAndLinksTest.php` (105 tests, 205 assertions).
 
-#### R8 - 21-12-2026 - v1.21.0: Pay Now + Static Attachment
+#### R8 - 21-12-2026 - v1.22.0: Pay Now + Static Attachment + Document Customizer
 - "Pay Now" link on unpaid Invoices and Proformas, routed to native `order-pay`.
   - **Security constraint, decide before building:** the `order-pay` URL carries `key=wc_order_*`, which is a bearer credential for that order. A PDF is emailed, archived, and forwarded, so embedding that key makes it long-lived and shareable. Render the link only on unpaid documents, never on paid or archived ones, and decide the expiry/regeneration behavior up front.
   - Deliberately placed after the BFCM peak rather than before it - this touches money-adjacent flows.
 - Support attaching 1 static PDF (e.g. Terms of Service) to completed-order emails.
+- **Document Layout & Branding Customization:**
+  - **Address Display Mode Setting:** Configurable address display on Invoices and Packing Slips: "Billing Only", "Shipping Only", or "Both (Billing & Shipping)".
+  - **Document Meta Row Visibility:** Settings to toggle visibility of "Invoice Number" and "Order Number" rows in the document order details block.
+  - **Brand / Header Accent Color:** Configurable primary brand color picker in Template Settings (with automatic CSS injection so non-technical users do not need manual Custom CSS).
 
 ---
 
@@ -137,9 +149,9 @@ No release is scheduled for 28-12-2026 - holiday freeze week.
 - WordPress 7.2 and WooCommerce 11.4 compatibility pass.
 - Refresh base `.pot` translation files (`make pot`).
 
-#### R11 - 08-03-2027 - v1.24.0: Checkout Fields Display + Invoice Summary CSV
+#### R11 - 08-03-2027 - v1.24.0: Checkout Fields Display + Document Label Customizer + Invoice Summary CSV
 - Display custom checkout fields (VAT ID, PO number, delivery instructions) on PDF documents via configurable UI mapping.
-- Configurable tax label overriding ("Tax" / "VAT" / "GST") per store preference.
+- **Document Label & Text Customizer:** Configurable text override settings in admin panel for standard document labels (Document title, "Invoice To", "Ship To", "Order Number", "Date", and tax label "Tax" / "VAT" / "GST"), allowing merchants to customize terminology without needing Loco Translate or gettext filters.
 - Invoice Summary CSV export (Invoice #, Date, Order #, Customer, Subtotal, Tax, Grand Total).
 
 #### R12 - 29-03-2027 - v1.25.0: Year-in-Review & Pro Tier Launch Evaluation

@@ -1,5 +1,7 @@
 pro/
 vendor/
+node_modules/
 assets/src/
 .DS_Store
 *.map
+

@@ -382,16 +382,18 @@ if ( ! class_exists( 'WPWing_WcPdf_Admin' ) ) {
 				apply_filters(
 					'wpwing_wcpdf_admin_localize',
 					array(
-						'ajax_url'        => admin_url( 'admin-ajax.php' ),
-						'ajax_loader'     => WPWING_WCPDF_ASSETS_URL . '/images/ajax-loader.gif',
-						'logo_message_1'  => esc_html__( 'The logo your uploading is ', 'wpwing-wcpdf' ),
-						'logo_message_2'  => esc_html__( '. Logo must be no bigger than 300 x 150 pixels', 'wpwing-wcpdf' ),
-						'preview_nonce'   => wp_create_nonce( 'wpwing_preview_document' ),
-						'preview_btn'     => esc_html__( 'Preview Invoice', 'wpwing-wcpdf' ),
-						'preview_title'   => esc_html__( 'Invoice Preview', 'wpwing-wcpdf' ),
-						'preview_loading' => esc_html__( 'Loading…', 'wpwing-wcpdf' ),
-						'copy_success'    => esc_html__( 'Copied to clipboard.', 'wpwing-wcpdf' ),
-						'copy_failed'     => esc_html__( 'Could not copy — please select and copy manually.', 'wpwing-wcpdf' ),
+						'ajax_url'              => admin_url( 'admin-ajax.php' ),
+						'ajax_loader'           => WPWING_WCPDF_ASSETS_URL . '/images/ajax-loader.gif',
+						'logo_message_1'        => esc_html__( 'The logo your uploading is ', 'wpwing-wcpdf' ),
+						'logo_message_2'        => esc_html__( '. Logo must be no bigger than 300 x 150 pixels', 'wpwing-wcpdf' ),
+						'preview_nonce'         => wp_create_nonce( 'wpwing_preview_document' ),
+						'preview_btn'           => esc_html__( 'Preview Invoice', 'wpwing-wcpdf' ),
+						'preview_packing_btn'   => esc_html__( 'Preview Packing Slip', 'wpwing-wcpdf' ),
+						'preview_title'         => esc_html__( 'Invoice Preview', 'wpwing-wcpdf' ),
+						'preview_packing_title' => esc_html__( 'Packing Slip Preview', 'wpwing-wcpdf' ),
+						'preview_loading'       => esc_html__( 'Loading…', 'wpwing-wcpdf' ),
+						'copy_success'          => esc_html__( 'Copied to clipboard.', 'wpwing-wcpdf' ),
+						'copy_failed'           => esc_html__( 'Could not copy — please select and copy manually.', 'wpwing-wcpdf' ),
 					)
 				)
 			);
