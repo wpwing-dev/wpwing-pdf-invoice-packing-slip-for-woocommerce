@@ -131,9 +131,12 @@ if ( ! class_exists( 'WPWing_WcPdf_Invoice' ) ) {
 				$timestamp = time();
 			}
 
-			$search  = array( '{number}', '{year}', '{month}', '{day}', '[number]', '[prefix]', '[suffix]' );
+			$order_number = $this->order ? (string) $this->order->get_order_number() : '';
+
+			$search  = array( '{number}', '{order_number}', '{year}', '{month}', '{day}', '[number]', '[prefix]', '[suffix]' );
 			$replace = array(
 				$this->number,
+				$order_number,
 				wp_date( 'Y', $timestamp ),
 				wp_date( 'm', $timestamp ),
 				wp_date( 'd', $timestamp ),

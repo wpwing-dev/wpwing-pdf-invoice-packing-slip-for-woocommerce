@@ -18,7 +18,7 @@ jQuery(function($) {
   // Each pair maps a checkbox to the field wrapper(s) it controls.
   var toggles = [
     { checkbox: '#company_name_checkbox-field',    targets: '#company_name_text-wrapper' },
-    { checkbox: '#company_logo_checkbox-field',    targets: '#company_logo_upload-wrapper' },
+    { checkbox: '#company_logo_checkbox-field',    targets: '#company_logo_upload-wrapper, #company_logo_alignment-wrapper' },
     { checkbox: '#company_details_checkbox-field', targets: '#company_address-wrapper, #company_city-wrapper, #company_zip-wrapper, #company_country-wrapper, #company_phone-wrapper, #company_email-wrapper, #company_vat-wrapper' },
     { checkbox: '#company_notes_checkbox-field',   targets: '#company_notes_text-wrapper' },
     { checkbox: '#company_footer_checkbox-field',  targets: '#company_footer_text-wrapper' },
@@ -95,10 +95,8 @@ jQuery(function($) {
     $('#wpwing-preview-placeholder').show();
   });
 
-  // ── Invoice preview button ───────────────────────────────────────────────────
-  $('body').on('click', '#invoice_preview_btn-field', function(e) {
-    e.preventDefault();
-    var $btn = $(this);
+  // ── Document preview buttons (Invoice & Packing Slip) ───────────────────────
+  function requestDocumentPreview($btn, documentType, defaultLabel, panelTitle) {
     $btn.prop('disabled', true).text(wpwing_wcpdf_object.preview_loading);
 
     // Collect live (unsaved) form values so preview reflects current inputs
@@ -125,22 +123,43 @@ jQuery(function($) {
       data: {
         action:            'wpwing_preview_document',
         nonce:             wpwing_wcpdf_object.preview_nonce,
-        document_type:     'invoice',
+        document_type:     documentType,
         preview_overrides: overrides,
       },
       success: function(response) {
-        $btn.prop('disabled', false).text(wpwing_wcpdf_object.preview_btn);
+        $btn.prop('disabled', false).text(defaultLabel);
         if (response.success) {
+          $('#wpwing-preview-title').text(panelTitle);
           showInlinePreview(response.data.html);
         } else {
           alert(response.data);
         }
       },
       error: function() {
-        $btn.prop('disabled', false).text(wpwing_wcpdf_object.preview_btn);
+        $btn.prop('disabled', false).text(defaultLabel);
         alert('Preview failed. Please try again.');
       },
     });
+  }
+
+  $('body').on('click', '#invoice_preview_btn-field', function(e) {
+    e.preventDefault();
+    requestDocumentPreview(
+      $(this),
+      'invoice',
+      wpwing_wcpdf_object.preview_btn,
+      wpwing_wcpdf_object.preview_title
+    );
+  });
+
+  $('body').on('click', '#packing_preview_btn-field', function(e) {
+    e.preventDefault();
+    requestDocumentPreview(
+      $(this),
+      'packing',
+      wpwing_wcpdf_object.preview_packing_btn,
+      wpwing_wcpdf_object.preview_packing_title
+    );
   });
 
   function showInlinePreview(html) {

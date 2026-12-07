@@ -6,34 +6,33 @@
  */
 
 ?>
+<?php
+global $wpwing_wcpdf_document;
+$logo_align = ( isset( $wpwing_wcpdf_document ) && method_exists( $wpwing_wcpdf_document, 'get_company_logo_alignment' ) )
+	? $wpwing_wcpdf_document->get_company_logo_alignment()
+	: 'right';
+?>
 <div class="invoice-document">
-	<div class="company-header">
+	<div class="company-header logo-align-<?php echo esc_attr( $logo_align ); ?>">
 		<table>
 			<tr>
-				<td class="invoice-from-section">
-					<?php
-					/*
-					 * wpwing_wcpdf_delivery_template_company_data hook
-					 *
-					 * @hooked render_template_company_data - 10 (Render and show company data)
-					 */
-					do_action( 'wpwing_wcpdf_delivery_template_company_data' );
-					?>
-				</td>
-				<td class="invoice-logo">
-					<?php
-					/*
-					 * wpwing_wcpdf_delivery_template_company_logo hook
-					 *
-					 * @hooked render_template_company_logo - 10 (Show company logo)
-					 */
-					do_action( 'wpwing_wcpdf_delivery_template_company_logo' );
-					?>
-				</td>
+				<?php if ( 'left' === $logo_align ) : ?>
+					<td class="invoice-logo">
+						<?php do_action( 'wpwing_wcpdf_delivery_template_company_logo' ); ?>
+					</td>
+					<td class="invoice-from-section">
+						<?php do_action( 'wpwing_wcpdf_delivery_template_company_data' ); ?>
+					</td>
+				<?php else : ?>
+					<td class="invoice-from-section">
+						<?php do_action( 'wpwing_wcpdf_delivery_template_company_data' ); ?>
+					</td>
+					<td class="invoice-logo">
+						<?php do_action( 'wpwing_wcpdf_delivery_template_company_logo' ); ?>
+					</td>
+				<?php endif; ?>
 			</tr>
-
 		</table>
-
 	</div>
 
 	<div class="invoice-header">

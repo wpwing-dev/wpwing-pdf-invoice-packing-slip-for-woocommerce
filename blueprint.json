@@ -1,0 +1,45 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/admin.php?page=wpwing-pdf-invoice-packing-slip-for-woocommerce-settings",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"phpExtensionBundles": [
+		"kitchen-sink"
+	],
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "wpwing-pdf-invoice-packing-slip-for-woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; delete_transient( 'wpwing_wcpdf_wizard_redirect' ); update_option( 'wpwing_wcpdf_wizard_completed', 1 ); update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) ); update_option( 'woocommerce_task_list_hidden', 'yes' ); update_option( 'wpwing_wcpdf_settings', array( '_last_active_tab' => 'wpwing_pdf_template', 'invoice_number' => '1001', 'invoice_number_format' => 'INV-{year}-{number}', 'invoice_date_format' => 'd/m/Y', 'invoice_template' => 'modern', 'packing_template' => 'modern', 'delivery_template' => 'modern', 'shipping_label_template' => 'modern', 'proforma_template' => 'modern', 'company_name_checkbox' => '1', 'company_name_text' => 'WPWing Demo Store', 'company_details_checkbox' => '1', 'company_address' => '742 Evergreen Terrace', 'company_city' => 'San Francisco', 'company_zip' => '94107', 'company_country' => 'United States', 'company_phone' => '+1 (555) 234-5678', 'company_email' => 'billing@wpwing-demo.test', 'company_vat' => 'US-987654321', 'company_notes_checkbox' => '1', 'company_notes_text' => 'Thank you for your business! Payment received in full.', 'company_footer_checkbox' => '1', 'company_footer_text' => 'WPWing Demo Store — Powered by PDF Invoice and Packing Slip for WooCommerce', 'invoice_sku_checkbox' => '1', 'invoice_qr_checkbox' => '1', 'company_logo_alignment' => 'right' ) ); if ( function_exists( 'wc_create_order' ) && class_exists( 'WC_Product_Simple' ) ) { $p1 = new WC_Product_Simple(); $p1->set_name( 'Wireless Mechanical Keyboard' ); $p1->set_sku( 'WKB-2026' ); $p1->set_regular_price( '129.00' ); $p1->set_weight( '0.85' ); $p1->save(); $p2 = new WC_Product_Simple(); $p2->set_name( 'USB-C Braided Cable' ); $p2->set_sku( 'USBC-2M' ); $p2->set_regular_price( '19.50' ); $p2->set_weight( '0.12' ); $p2->save(); $order = wc_create_order(); $order->add_product( $p1, 1 ); $order->add_product( $p2, 2 ); $order->set_address( array( 'first_name' => 'Jane', 'last_name' => 'Doe', 'company' => 'Acme Corp', 'email' => 'jane@example.com', 'phone' => '+1 555-0199', 'address_1' => '123 Market Street', 'city' => 'San Francisco', 'state' => 'CA', 'postcode' => '94105', 'country' => 'US' ), 'billing' ); $order->set_address( array( 'first_name' => 'Jane', 'last_name' => 'Doe', 'company' => 'Acme Warehouse B', 'address_1' => '456 Logistics Way', 'city' => 'Oakland', 'state' => 'CA', 'postcode' => '94607', 'country' => 'US' ), 'shipping' ); $shipping = new WC_Order_Item_Shipping(); $shipping->set_method_title( 'Flat Rate Shipping' ); $shipping->set_method_id( 'flat_rate' ); $shipping->set_total( '10.00' ); $order->add_item( $shipping ); $order->set_payment_method( 'bacs' ); $order->set_payment_method_title( 'Direct Bank Transfer' ); $order->calculate_totals(); $order->set_status( 'completed' ); $order->save(); }"
+		}
+	]
+}

@@ -165,7 +165,7 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings' ) ) {
 										'id'          => 'invoice_number_format',
 										'type'        => 'text',
 										'title'       => esc_html__( 'Invoice number format:', 'wpwing-wcpdf' ),
-										'desc'        => 'Tokens: {number} = serial, {year} = full year, {month} = 2-digit month, {day} = 2-digit day. Example: INV-{number}/{year}{month} → INV-1/202605',
+										'desc'        => 'Tokens: {number} = serial, {order_number} = WooCommerce order number, {year} = full year, {month} = 2-digit month, {day} = 2-digit day. Example: INV-{number}/{year}{month} → INV-1/202605',
 										'placeholder' => '{number}',
 										'default'     => '{number}',
 									),
@@ -389,6 +389,13 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings' ) ) {
 										'desc'  => esc_html__( 'Preview the invoice template using your most recent order.', 'wpwing-wcpdf' ),
 									),
 									array(
+										'id'    => 'packing_preview_btn',
+										'type'  => 'button',
+										'title' => esc_html__( 'Preview packing slip', 'wpwing-wcpdf' ),
+										'label' => esc_html__( 'Preview Packing Slip', 'wpwing-wcpdf' ),
+										'desc'  => esc_html__( 'Preview the packing slip template using your most recent order.', 'wpwing-wcpdf' ),
+									),
+									array(
 										'id'      => 'invoice_qr_checkbox',
 										'type'    => 'checkbox',
 										'title'   => esc_html__( 'Show QR code on invoice:', 'wpwing-wcpdf' ),
@@ -438,6 +445,16 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings' ) ) {
 										'type'        => 'upload',
 										'title'       => esc_html__( 'Company logo:', 'wpwing-wcpdf' ),
 										'placeholder' => 'Logo URL',
+									),
+									array(
+										'id'      => 'company_logo_alignment',
+										'type'    => 'radio',
+										'title'   => esc_html__( 'Header logo alignment:', 'wpwing-wcpdf' ),
+										'options' => array(
+											'right' => esc_html__( 'Right (default)', 'wpwing-wcpdf' ),
+											'left'  => esc_html__( 'Left', 'wpwing-wcpdf' ),
+										),
+										'default' => 'right',
 									),
 									array(
 										'id'      => 'company_details_checkbox',

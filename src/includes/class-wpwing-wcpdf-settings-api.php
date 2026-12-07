@@ -393,7 +393,7 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings_API' ) ) {
 		}
 
 		/**
-		 * Add documentation link to plugin row meta on the Plugins page.
+		 * Add user manual and developer documentation links to plugin row meta on the Plugins page.
 		 *
 		 * @param array  $links       Existing row meta links.
 		 * @param string $plugin_file Plugin basename.
@@ -405,8 +405,16 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings_API' ) ) {
 				return $links;
 			}
 
-			$docs_url = plugins_url( 'docs/', WPWING_WCPDF_FILE );
-			$links[]  = sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( $docs_url ), esc_html__( 'Documentation', 'wpwing-wcpdf' ) );
+			$links[] = sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+				esc_url( 'https://wpwing.com/docs/pdf-invoice-packing-slip/' ),
+				esc_html__( 'User Manual', 'wpwing-wcpdf' )
+			);
+			$links[] = sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+				esc_url( 'https://wpwing.com/docs/pdf-invoice-packing-slip/developer/' ),
+				esc_html__( 'Developer Docs', 'wpwing-wcpdf' )
+			);
 
 			return $links;
 		}
@@ -999,12 +1007,12 @@ if ( ! class_exists( 'WPWing_WcPdf_Settings_API' ) ) {
 
 					<div id="wpwing-preview-panel" class="wpwing-settings-right" style="display:none">
 						<div class="wpwing-preview-header">
-							<h2><?php esc_html_e( 'Invoice Preview', 'wpwing-wcpdf' ); ?></h2>
+							<h2 id="wpwing-preview-title"><?php esc_html_e( 'Document Preview', 'wpwing-wcpdf' ); ?></h2>
 							<button id="wpwing-preview-close" type="button">&times;</button>
 						</div>
 						<iframe id="wpwing-preview-frame" frameborder="0"></iframe>
 						<div id="wpwing-preview-placeholder">
-							<p><?php esc_html_e( 'Click "Preview Invoice" to load a preview.', 'wpwing-wcpdf' ); ?></p>
+							<p><?php esc_html_e( 'Click "Preview Invoice" or "Preview Packing Slip" to load a preview.', 'wpwing-wcpdf' ); ?></p>
 						</div>
 					</div><!-- #wpwing-preview-panel -->
 
