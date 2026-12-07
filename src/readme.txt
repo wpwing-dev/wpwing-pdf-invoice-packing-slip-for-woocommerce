@@ -10,7 +10,7 @@ Stable tag:         1.21.0
 License:            GPL-3.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-3.0.html
 
-Automate PDF invoices, proforma invoices, packing slips, delivery notes & shipping labels for WooCommerce. Attach to emails, print in bulk. Fast & lightweight.
+Automate WooCommerce PDF invoices, proforma, packing slips, delivery notes, shipping labels & UBL e-invoices. Email attachments & bulk print.
 
 
 == Description ==
