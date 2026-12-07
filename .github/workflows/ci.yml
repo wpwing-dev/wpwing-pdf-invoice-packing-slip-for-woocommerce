@@ -60,6 +60,9 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-progress
 
+      - name: Install plugin runtime dependencies
+        run: composer install --no-dev --prefer-dist --no-progress --working-dir=src
+
       - name: Run PHPUnit
         run: ./vendor/bin/phpunit
 
@@ -79,6 +82,9 @@ jobs:
 
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-progress
+
+      - name: Install plugin runtime dependencies
+        run: composer install --no-dev --prefer-dist --no-progress --working-dir=src
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan analyse
