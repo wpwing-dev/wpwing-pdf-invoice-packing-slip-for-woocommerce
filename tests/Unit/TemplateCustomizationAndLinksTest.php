@@ -188,7 +188,7 @@ class TemplateCustomizationAndLinksTest extends TestCase {
 
 		$decoded = json_decode( (string) file_get_contents( $path ), true );
 		$this->assertIsArray( $decoded );
-		$this->assertStringContainsString( 'wpwing-pdf-invoice-packing-slip-for-woocommerce-settings', $decoded['landingPage'] );
+		$this->assertStringContainsString( 'wpwing_demo_order=1', $decoded['landingPage'] );
 
 		$slugs = array();
 		foreach ( $decoded['steps'] as $step ) {
